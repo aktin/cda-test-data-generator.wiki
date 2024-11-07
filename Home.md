@@ -4,6 +4,8 @@ The CDA Test Data Generator is a tool designed to automate the creation of test 
 
 This wiki provides detailed information to help you get the most out of the CDA Test Data Generator, including:
 
-* **Setup and Configuration:** Step-by-step instructions for configuring the tool and setting up your environment.
+* **Installation:** Step-by-step instructions for installing the repository and setting up the environment.
+* **Configuration:** Guides on how to make configurations to the tool 
 * **Usage Guide:** Detailed usage examples and command-line options for generating custom datasets.
-* **Output Formats:** Information on the structure and customization of the CDA files generated.
+* **Output Formats:** Information on the structure of the CDA files generated.
+* **Script summery:** Psydocode explaining on how the script 
