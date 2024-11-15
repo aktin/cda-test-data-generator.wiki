@@ -20,7 +20,7 @@ The Excel and the XSLT files are your configuration files. To make changes on ho
 
 ***
 ### Change the CDA format
-the  XSLT file can be seen as a cloze text. Variables defined in the Excel also have to be inserted at the right spot in the Skeleton.
+the  XSLT file can be seen as a text with clozes with variables. Variables defined in the Excel also have to be inserted at the right spot in the Skeleton.
 We dont recommend changes here, because the Schema of CDAs is very complex and removing or adding a part can make them invalid.
 
 If you know what you are doing, you can use xsl commands to place variables.
