@@ -16,7 +16,7 @@
 
 Standard files:
 **XSLT File:** ../resources/EmergencyNote.xslt
-**Exel File:** ../resources/CDAVariables_short.xlsx
+**Excel File:** ../resources/CDAVariables_short.xlsx
 
    
 3. Check <output_dir>/cda for the generated CDAs
