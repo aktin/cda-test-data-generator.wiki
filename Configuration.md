@@ -1,5 +1,5 @@
 
-** _Disclaimer:_ The project is set up so that no configuration is necessary! But this tool allows you to costumize the generation of CDAs in many ways**
+** _Disclaimer:_ The project is set up so that no configuration is necessary! But this tool allows you to customize the generation of CDAs in many ways**
 
 ## Standard Config
 By installing this repository you will download 2 files: 
