@@ -22,15 +22,18 @@ The Excel and the XSLT files are your configuration files. To make changes on ho
 ### Excel: Configure the generation of variable
 The Excel file is a list of variables and contains information on how their values shall be generated
 Every row defines a variable. Every Variable has the fllowing columns:
-**ID:** Order in which the Values are placed in the Skeleton relevant: no changeable: yes
-**Variable name:** a short name of the variable relevant: no changeable: yes
-**Description:** Describes what the variable stands for more detailed information relevant: no changeable: yes
-**Concept Id:** The actual variable name. It is used to match its placeholder in the Skeleton relevant: yes changeable: no
-**Generation type:** There are 5 types of generators that can be used. Each generator takes different parameter. relevant: yes changeable: yes
-**Parameters:** Parameters define the way the a generator generates its values. The most configurations will be made here! relevant: yes changeable: yes
-**Nullable:** Indicates if the variable can be null ( = empty string) relevant: yes changeable: no
-**Probability missing:** Probability of generating an empty string instead. Only works if Nullable is true and there is a value present relevant: yes changeable: yes
-**Comment:** for additional information or remarks relevant: no changeable: yes
+| **Column**            | **Description**                                                                                     | **Relevant** | **Changeable** |
+|------------------------|-----------------------------------------------------------------------------------------------------|--------------|----------------|
+| **ID**                | Order in which the values are placed in the skeleton.                                               | No           | Yes            |
+| **Variable name**      | A short name of the variable.                                                                       | No           | Yes            |
+| **Description**        | Describes what the variable stands for with more detailed information.                              | No           | Yes            |
+| **Concept Id**         | The actual variable name, used to match its placeholder in the skeleton.                            | Yes          | No             |
+| **Generation type**    | One of 5 types of generators used to generate values, each with different parameters.               | Yes          | Yes            |
+| **Parameters**         | Define how a generator produces values. Most configurations are made here!                          | Yes          | Yes            |
+| **Nullable**           | Indicates if the variable can be null (empty string).                                               | Yes          | No             |
+| **Probability missing**| Probability of generating an empty string if nullable is true and there is a value present.         | Yes          | Yes            |
+| **Comment**            | Additional information or remarks.                                                                  | No           | Yes            |
+
 
 
 ***
