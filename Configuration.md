@@ -21,8 +21,8 @@ The Excel and the XSLT files are your configuration files. To make changes on ho
 
 ### Excel: Configure the generation of variable
 The Excel file is a list of variables and contains information on how their values shall be generated
-Every row defines a variable. Every Variable has the fllowing columns:
-| **Column**            | **Description**                                                                                     | **Relevant** | **Changeable** |
+Every row defines a variable. Every Variable has the following attributes:
+| **Attribute**            | **Description**                                                                                     | **Relevant** | **Changeable** |
 |------------------------|-----------------------------------------------------------------------------------------------------|--------------|----------------|
 | **ID**                | Order in which the values are placed in the skeleton.                                               | No           | Yes            |
 | **Variable name**      | A short name of the variable.                                                                       | No           | Yes            |
@@ -34,10 +34,43 @@ Every row defines a variable. Every Variable has the fllowing columns:
 | **Probability missing**| Probability of generating an empty string if nullable is true and there is a value present.         | Yes          | Yes            |
 | **Comment**            | Additional information or remarks.                                                                  | No           | Yes            |
 
+Remarks:
+* Only relevant columns will be used by the script.
+* Only Changable columns are recommended to be changed by users
+=> Only relevant and changeable columns should be used for configuration
+
+### Configuration of the Generators:
+blalaaa
+
+| **Generation Type** | **Parameter**                     | **Description**                                                                 | **Recommended Value Set**                              |
+|----------------------|-----------------------------------|---------------------------------------------------------------------------------|-------------------------------------------------------|
+| **UUID**            |                                   | A unique identifier generator.                                                  |                                                       |
+| **Date**            | date_format                      | Format for generating dates and times.                                          | `%Y%m%d%H%M%S`                                        |
+|                      | start_date                       | The start date for the generated date range.                                    | `20210101`                                            |
+|                      | end_date                         | The end date for the generated date range.                                      | `20240730`                                            |
+| **Int**             | range                            | Range of integers to generate.                                                 | `1000000000-9999999999`                               |
+| **Lookup**          | link                             | File path to a dataset to reference values from.                                | Example: `value_sets/individual_attributes.csv`       |
+|                      | column                           | Specific column in the dataset to use for lookup.                               | Example: `street_name`, `first_name_f`                |
+|                      | dependent_column_1              | Additional column to use for conditional dependencies.                         | Example: `city`                                       |
+|                      | dependent_concept_id_1          | Concept ID for dependent columns.                                              | Example: `diagnosis_name_1`                           |
+| **Empty**           |                                   | Generates an empty value (null or empty string).                                |                                                       |
+| **String**          | value_set                        | Predefined set of string values to choose from.                                 | `[M,F,UN]`, `[Dr.med., Dr.rer.med., Dr.rer.Medic]`    |
+|                      | regex                            | Regular expression for generating matching strings.                             | `[A-Z]\\d{9}`, `\\d{9}-\\d{2}`                        |
+| **Float**           | range                            | Range of floating-point values to generate.                                     | `0.0-45.0`                                            |
+| **Int**             | range                            | Range of integers to generate.                                                 | Various: `0-99`, `0-300`, `10-120`, `1-6`             |
+|                      |                                  |                                                                                |                                                       |
+| **String**          | value_set                        | Predefined set of string values to choose from.                                 | `[D,M,C]`, `[B,D,A]`, `[true,false]`, `[PB, OPB]`     |
+| **Lookup**          | link                             | File path to a dataset for lookup.                                              | Example: `value_sets/icd10gm2023.csv`                 |
+|                      | column                           | Specific column to use for value lookups.                                       | Example: `Schlüsselnummer ohne Strich`                |
+|                      | dependent_column_1              | Additional column for conditional dependencies.                                | Example: `Titel des dreistelligen Kodes`              |
+|                      | dependent_concept_id_1          | Concept ID for the dependent column.                                           | Example: `diagnosis_name_2`                           |
+
+
+
 
 
 ***
-### XSLT: Configure the structure of the CDA 
+## XSLT: Configure the structure of the CDA 
 
 The  Skeleton (XSLT file) can be seen as a text with placeholders as variables that can be filled. Variables defined in the Excel also have to be inserted at the right spot in the Skeleton to appear in the final document.
 
