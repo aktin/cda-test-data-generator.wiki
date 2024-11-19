@@ -57,13 +57,7 @@ blalaaa
 | **String**          | value_set                        | Predefined set of string values to choose from.                                 | `[M,F,UN]`, `[Dr.med., Dr.rer.med., Dr.rer.Medic]`    |
 |                      | regex                            | Regular expression for generating matching strings.                             | `[A-Z]\\d{9}`, `\\d{9}-\\d{2}`                        |
 | **Float**           | range                            | Range of floating-point values to generate.                                     | `0.0-45.0`                                            |
-| **Int**             | range                            | Range of integers to generate.                                                 | Various: `0-99`, `0-300`, `10-120`, `1-6`             |
-|                      |                                  |                                                                                |                                                       |
-| **String**          | value_set                        | Predefined set of string values to choose from.                                 | `[D,M,C]`, `[B,D,A]`, `[true,false]`, `[PB, OPB]`     |
-| **Lookup**          | link                             | File path to a dataset for lookup.                                              | Example: `value_sets/icd10gm2023.csv`                 |
-|                      | column                           | Specific column to use for value lookups.                                       | Example: `Schlüsselnummer ohne Strich`                |
-|                      | dependent_column_1              | Additional column for conditional dependencies.                                | Example: `Titel des dreistelligen Kodes`              |
-|                      | dependent_concept_id_1          | Concept ID for the dependent column.                                           | Example: `diagnosis_name_2`                           |
+
 
 
 
