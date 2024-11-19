@@ -19,7 +19,7 @@ The Excel and the XSLT files are your configuration files. To make changes on ho
 
 
 
-### Excel: Configure the generation of variable
+## Excel: Configure the generation of variable
 The Excel file is a list of variables and contains information on how their values shall be generated
 Every row defines a variable. Every Variable has the following attributes:
 | **Attribute**            | **Description**                                                                                     | **Relevant** | **Changeable** |
@@ -42,7 +42,7 @@ Remarks:
 ### Configuration of the Generators:
 blalaaa
 
-| **Generation Type** | **Parameter**                     | **Description**                                                                 | **Recommended Value Set**                              |
+| **Generation Type** | **Parameter**                     | **Description**                                                                 | **Example values for Parameters**                              |
 |----------------------|-----------------------------------|---------------------------------------------------------------------------------|-------------------------------------------------------|
 | **UUID**            |                                   | A unique identifier generator.                                                  |                                                       |
 | **Date**            | date_format                      | Format for generating dates and times.                                          | `%Y%m%d%H%M%S`                                        |
