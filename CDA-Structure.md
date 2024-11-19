@@ -27,15 +27,15 @@ The key components of a CDA document include:
 
 # What do the various XML attributes and elements in the CDA mean?
 Here are some important XML attributes and elements:
-* <ClinicalDocument>: This is the root element of a CDA document and contains all other elements and information of the document.
-* <realmCode>: An attribute that indicates in which geographical or administrative area the document was created.
-* <typeId>: An attribute that specifies the type of CDA document, e.g. whether it is a discharge letter or a report.
-* <templateId>: An attribute that refers to the template that was used to create the CDA document. Templates define the structure and content of the document according to the requirements of standards such as HL7.
-* <id>: An element that contains a unique identification number for the CDA document.
-* <code>: An element that specifies the code or classification of the document, e.g. the purpose or type of document.
-* <title>: An element containing the title or heading of the CDA document.
-* <effectiveTime>: An element that specifies the time at which the CDA document was created or updated.
-* <confidentialityCode>: An element that indicates the level of confidentiality of the document, e.g. whether it is confidential or public information.
-* <author>: An element that contains information about the author of the document, e.g. name, contact information and role description.
-* <component>: An element that contains a single section or component of the CDA document, e.g. a lab result or medical history.
-* <section>: An element that represents a section of the CDA document, e.g. a diagnosis, medication list or treatment plan
+* ClinicalDocument: This is the root element of a CDA document and contains all other elements and information of the document.
+* realmCode: An attribute that indicates in which geographical or administrative area the document was created.
+* typeId: An attribute that specifies the type of CDA document, e.g. whether it is a discharge letter or a report.
+* templateId: An attribute that refers to the template that was used to create the CDA document. Templates define the structure and content of the document according to the requirements of standards such as HL7.
+* id: An element that contains a unique identification number for the CDA document.
+* code: An element that specifies the code or classification of the document, e.g. the purpose or type of document.
+* title: An element containing the title or heading of the CDA document.
+* effectiveTime: An element that specifies the time at which the CDA document was created or updated.
+* confidentialityCode: An element that indicates the level of confidentiality of the document, e.g. whether it is confidential or public information.
+* author: An element that contains information about the author of the document, e.g. name, contact information and role description.
+* component: An element that contains a single section or component of the CDA document, e.g. a lab result or medical history.
+* section: An element that represents a section of the CDA document, e.g. a diagnosis, medication list or treatment plan
