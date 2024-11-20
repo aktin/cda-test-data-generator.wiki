@@ -24,11 +24,11 @@ The Excel file is a list of variables and contains information on how their valu
 Every row defines a variable. Every Variable has the following attributes:
 | **Attribute**            | **Description**                                                                                     | **Relevant** | **Changeable** |
 |------------------------|-----------------------------------------------------------------------------------------------------|--------------|----------------|
-| **ID**                | Order in which the values are placed in the skeleton.                                               | No           | Yes            |
+| **ID**                 | Order in which the variables appear in the skeleton.                                                | No           | Yes            |
 | **Variable name**      | A short name of the variable.                                                                       | No           | Yes            |
 | **Description**        | Describes what the variable stands for with more detailed information.                              | No           | Yes            |
 | **Concept Id**         | The actual variable name, used to match its placeholder in the skeleton.                            | Yes          | No             |
-| **Generation type**    | One of 5 types of generators used to generate values, each with different parameters.               | Yes          | Yes            |
+| **Generation type**    | One of 7 types of generators used to generate values, each with different parameters.               | Yes          | Yes            |
 | **Parameters**         | Define how a generator produces values. Most configurations are made here!                          | Yes          | Yes            |
 | **Nullable**           | Indicates if the variable can be null (empty string).                                               | Yes          | No             |
 | **Probability missing**| Probability of generating an empty string if nullable is true and there is a value present.         | Yes          | Yes            |
@@ -40,7 +40,7 @@ Remarks:
 => Only relevant and changeable columns should be used for configuration
 
 ### Configuration of the Generators:
-blalaaa
+There are 7 types of generators: Each Generator can be used with certain Parameters.
 
 | **Generation Type** | **Parameter**                     | **Description**                                                                 | **Example values for Parameters**                              |
 |----------------------|-----------------------------------|---------------------------------------------------------------------------------|-------------------------------------------------------|
@@ -54,7 +54,7 @@ blalaaa
 |                      | dependent_column_1              | Additional column to use for conditional dependencies.                         | Example: `city`                                       |
 |                      | dependent_concept_id_1          | Concept ID for dependent columns.                                              | Example: `diagnosis_name_1`                           |
 | **Empty**           |                                   | Generates an empty value (null or empty string).                                |                                                       |
-| **String**          | value_set                        | Predefined set of string values to choose from.                                 | `[M,F,UN]`, `[Dr.med., Dr.rer.med., Dr.rer.Medic]`    |
+| **String**          | value_set                        | Predefined set of string values to choose from.                                 | `[M,F,UN]`, `[Dr.med., Dr.rer.med.]`    |
 |                      | regex                            | Regular expression for generating matching strings.                             | `[A-Z]\\d{9}`, `\\d{9}-\\d{2}`                        |
 | **Float**           | range                            | Range of floating-point values to generate.                                     | `0.0-45.0`                                            |
 
@@ -73,6 +73,20 @@ The  Skeleton (XSLT file) can be seen as a text with placeholders as variables t
 
 **Examples:**
 <xsl:value-of select="document_id"/>
+
+| **XSL Command**         | **Description**                                                                 |
+|--------------------------|---------------------------------------------------------------------------------|
+| `<xsl:stylesheet>`     ` | Defines the root element of an XSLT document. Contains all the transformation rules. |
+| `<xsl:value-of>`         | Extracts and outputs the value of a selected XML node.                         |
+| `<xsl:for-each>`         | Iterates over a set of nodes and applies a transformation for each one.        |
+| `<xsl:choose>`           | Implements conditional logic, similar to an `if-else` statement in programming.|
+| `<xsl:when>`             | Defines a condition (used within `<xsl:choose>`).                              |
+| `<xsl:otherwise>`        | Specifies what to do if no conditions match (used within `<xsl:choose>`).      |
+| `<xsl:if>`               | Performs a test and applies the content inside only if the condition is true.  |
+| `<xsl:attribute>`        | Dynamically creates or sets an attribute for an XML element.                   |
+| `<xsl:variable>`         | Declares a variable to store values for use in the transformation.             |
+| `<xsl:text>`             | Outputs literal text, preserving whitespace.                                   |
+
 
 ***
 ### Add a new Variable
