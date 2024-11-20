@@ -22,7 +22,7 @@ The Excel and the XSLT files are your configuration files. To make changes on ho
 ## Excel: Configure the generation of variable
 The Excel file is a list of variables and contains information on how their values shall be generated
 Every row defines a variable. Every Variable has the following attributes:
-| **Attribute**            | **Description**                                                                                     | **Relevant** | **Changeable** |
+| **Attribute**            | **Description**                                                                                     | **Required** | **Changeable** |
 |------------------------|-----------------------------------------------------------------------------------------------------|--------------|----------------|
 | **ID**                 | Order in which the variables appear in the skeleton.                                                | No           | Yes            |
 | **Variable name**      | A short name of the variable.                                                                       | No           | Yes            |
@@ -35,12 +35,15 @@ Every row defines a variable. Every Variable has the following attributes:
 | **Comment**            | Additional information or remarks.                                                                  | No           | Yes            |
 
 Remarks:
-* Only relevant columns will be used by the script.
+* Only required columns will be used by the script.
 * Only Changable columns are recommended to be changed by users
 => Only relevant and changeable columns should be used for configuration
 
 ### Configuration of the Generators:
 There are 7 types of generators: Each Generator can be used with certain Parameters.
+After an Paramters is called an equal sign (=) and a value have to follow without whitespaces.
+Several Parameters can be called per Variable; they seperated by semicolon.
+  
 
 | **Generation Type** | **Parameter**                     | **Description**                                                                 | **Example values for Parameters**                              |
 |----------------------|-----------------------------------|---------------------------------------------------------------------------------|-------------------------------------------------------|
@@ -71,8 +74,7 @@ The  Skeleton (XSLT file) can be seen as a text with placeholders as variables t
 **We dont recommend changes in the XSLT, because the Schema of CDAs is very complex and removing or adding a part can make them invalid. If you know what you are doing, you can use xsl commands to place variables.**
 
 
-**Examples:**
-<xsl:value-of select="document_id"/>
+### List of XSL commands
 
 | **XSL Command**         | **Description**                                                                 |
 |--------------------------|---------------------------------------------------------------------------------|
@@ -88,9 +90,23 @@ The  Skeleton (XSLT file) can be seen as a text with placeholders as variables t
 | `<xsl:text>`             | Outputs literal text, preserving whitespace.                                   |
 
 
+**Examples:**
+<xsl:value-of select="document_id"/>
+
 ***
 ### Add a new Variable
-for adding a new variable the Skeleton has to be changed. This can make the CDA invalid
+for adding a new variable you have to add a new row in the Excel and fill out at least all the required columns.
+* choose a unique Concept Id
+* choose one of the 7 generators and fill their parameters
+* define if the variable can be null. if so it also needs a probability missing
+* (optional) add in a name and description for additional information
+
+After the Variable is defined it also needs to be placed in the Skeleton at the right spot. _This can make the CDA invalid!_
+A variable can be placed mulitple times and it can be a value or an attibute of an xml node:
+
+* `<xsl:value-of select='document_id'>`         Extracts and outputs the value of a selected XML node.                     
+* `<xsl:attribute select='document_id'>`        Dynamically creates or sets an attribute for an XML element.       
+
 
 
 
