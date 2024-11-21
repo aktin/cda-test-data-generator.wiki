@@ -7,6 +7,7 @@
     python <path_to_main.py> --number <number_of_CDAs> --xslt <xslt_file> --xlsx <excel_file> [--o <output_dir>] [--cleanup]
     ```
 **Arguments:**
+
     - `<path_to_main>`: Path to main.py
     - `--n <number_of_CDAs>`: Number of CDAs to generate.
     - `--xslt <xslt_file>`: Path to the XSLT file.
