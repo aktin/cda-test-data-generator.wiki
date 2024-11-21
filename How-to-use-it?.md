@@ -3,9 +3,9 @@
 
 2. Run the main.py script with the required command line arguments:
 
-    ```sh
-    python <path_to_main.py> --number <number_of_CDAs> --xslt <xslt_file> --xlsx <excel_file> [--o <output_dir>] [--cleanup]
-    ```
+```sh
+python <path_to_main.py> --number <number_of_CDAs> --xslt <xslt_file> --xlsx <excel_file> [--o <output_dir>] [--cleanup]
+```
 **Arguments:**
 
     - `<path_to_main>`: Path to main.py
