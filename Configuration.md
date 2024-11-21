@@ -2,9 +2,10 @@
 _Disclaimer:_ The project is set up so that no configuration is necessary! But this tool allows you to customize the generation of CDAs in many ways
 
 ## Standard Config
-By installing this repository you will download 2 files: 
+By installing this repository you will download 2 files and list of value sets: 
 * Excel file: Where all variables are defined
 * XSLT file: A Skeleton which defines the style of the CDA and with what variables it will be filled
+* Value sets: For the Generation of values. Their Paths are only refferd to in the Excel 
 
 **Those 2 files are required to run the program. Since they are already set up, they can be used to run the program now.**
 
@@ -52,8 +53,8 @@ Several Parameters can be called per Variable; they seperated by semicolon.
 |                      | start_date                       | The start date for the generated date range.                                    | `20210101`                                            |
 |                      | end_date                         | The end date for the generated date range.                                      | `20240730`                                            |
 | **Int**             | range                            | Range of integers to generate.                                                 | `1000000000-9999999999`                               |
-| **Lookup**          | link                             | File path to a dataset to reference values from.                                | Example: `value_sets/individual_attributes.csv`       |
-|                      | column                           | Specific column in the dataset to use for lookup.                               | Example: `street_name`, `first_name_f`                |
+| **Lookup**          | link                             | CSV file path to a value set to reference values from.                                | Example: `value_sets/individual_attributes.csv`       |
+|                      | column                           | Specific column in the value set to use for lookup.                               | Example: `street_name`, `first_name_f`                |
 |                      | dependent_column_1              | Additional column to use for conditional dependencies.                         | Example: `city`                                       |
 |                      | dependent_concept_id_1          | Concept ID for dependent columns.                                              | Example: `diagnosis_name_1`                           |
 | **Empty**           |                                   | Generates an empty value (null or empty string).                                |                                                       |
